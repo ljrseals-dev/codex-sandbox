@@ -1,0 +1,44 @@
+# Codex Offline configuration
+# Copy to config.yaml and adjust for your local LLM.
+
+llm:
+  # OpenAI-compatible base URL (Ollama, LM Studio, vLLM, llama.cpp server, …)
+  base_url: "http://127.0.0.1:11434/v1"
+  model: "qwen2.5-coder:14b"
+  api_key_env: "CODEX_API_KEY"   # set CODEX_API_KEY=ollama or any dummy for local
+
+allow_exec: true
+allowed_executables:
+  - python
+  - python3
+  - pip
+  - pytest
+  - node
+  - npm
+  - npx
+  - git
+  - cargo
+  - go
+  - make
+  - bash
+  - sh
+  - ls
+  - cat
+  - echo
+  - rg
+  - grep
+  - find
+  - mkdir
+  - touch
+  - rm
+  - cp
+  - mv
+
+max_turns: 30
+workspace_root: "./workspaces"
+
+# Optional Docker isolation (see docs/SANDBOX.md)
+# docker:
+#   enabled: false
+#   image: "codex-offline-sandbox:latest"
+#   network: none

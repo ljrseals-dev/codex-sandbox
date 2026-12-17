@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Codex Offline</title>
+  <link rel="stylesheet" href="/static/css/app.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Sidebar -->
+    <aside id="sidebar">
+      <div class="sidebar-header">
+        <button id="btn-new" class="btn primary">+ New chat</button>
+      </div>
+      <div id="session-list" class="session-list"></div>
+      <div class="sidebar-footer">
+        <div class="model-label" id="model-label">model: …</div>
+        <label class="toggle">
+          <input type="checkbox" id="allow-exec" checked /> Allow exec
+        </label>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main id="main">
+      <header id="topbar">
+        <h1>Codex Offline</h1>
+        <div class="topbar-actions">
+          <button id="btn-kill" class="btn danger" title="Kill running agent" disabled>Kill</button>
+        </div>
+      </header>
+
+      <div id="chat" class="chat">
+        <div class="welcome" id="welcome">
+          <h2>Autonomous coding agent</h2>
+          <p>Offline-first · sandboxed · killable sessions</p>
+          <ul>
+            <li>Describe a feature, bugfix, or project scaffold</li>
+            <li>Agent explores the workspace, edits files, runs tests</li>
+            <li>Kill any runaway session with one click</li>
+          </ul>
+        </div>
+      </div>
+
+      <form id="composer" autocomplete="off">
+        <textarea id="input" rows="1" placeholder="Message Codex Offline…" ></textarea>
+        <button type="submit" id="btn-send" class="btn primary">Send</button>
+      </form>
+    </main>
+  </div>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
